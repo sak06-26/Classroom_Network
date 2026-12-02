@@ -1,0 +1,45 @@
+! Switch1 - Cisco 2960-24TT
+! Classroom access switch: 3 VLANs + trunk to the router
+
+enable
+configure terminal
+hostname Switch1
+
+! --- VLANs ---
+vlan 10
+ name Students
+vlan 20
+ name Teacher
+vlan 30
+ name Servers
+exit
+
+! --- Student PCs (PC7-PC21) ---
+interface range fastEthernet 0/1 - 15
+ switchport mode access
+ switchport access vlan 10
+exit
+
+! --- Teacher PC ---
+interface fastEthernet 0/16
+ switchport mode access
+ switchport access vlan 20
+exit
+
+! --- Server1 ---
+interface gigabitEthernet 0/1
+ switchport mode access
+ switchport access vlan 30
+exit
+
+! --- Trunk to Router1 Gi0/0 ---
+interface gigabitEthernet 0/2
+ switchport mode trunk
+exit
+
+end
+write memory
+
+! Verify:
+!   show vlan brief
+!   show interfaces trunk
